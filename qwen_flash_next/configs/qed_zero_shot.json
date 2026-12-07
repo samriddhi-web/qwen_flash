@@ -1,0 +1,71 @@
+{
+    "generation":  {
+                       "replicates_per_target":  1,
+                       "top_p":  0.95,
+                       "temperature":  0.7,
+                       "max_new_tokens":  128,
+                       "repetition_penalty":  1,
+                       "do_sample":  true,
+                       "generations_per_replicate_by_target":  [
+                                                                   334,
+                                                                   333,
+                                                                   333
+                                                               ],
+                       "shots":  0,
+                       "generations_per_replicate":  25
+                   },
+    "experiment_name":  "qwen_flash_qed_zero_shot",
+    "target_seed_offset":  3,
+    "project":  "qwen_flash_conditional_generation",
+    "seed":  42,
+    "evaluation":  {
+                       "tolerances":  {
+                                          "tpsa":  10,
+                                          "qed":  0.05,
+                                          "sas":  0.5,
+                                          "logp":  0.5
+                                      }
+                   },
+    "model":  {
+                  "local_files_only":  false,
+                  "dtype":  "bfloat16",
+                  "model_id":  "Inferact/Qwen3.8-Flash-Next-NVFP4",
+                  "trust_remote_code":  true
+              },
+    "targets":  {
+                    "fixed_targets":  {
+                                          "qed":  [
+                                                      0.3,
+                                                      0.5,
+                                                      0.7
+                                                  ]
+                                      },
+                    "targets_per_experiment":  3
+                },
+    "vllm":  {
+                 "batch_size":  4,
+                 "max_model_len":  4096,
+                 "max_num_seqs":  4,
+                 "dtype":  "bfloat16",
+                 "max_num_batched_tokens":  4096,
+                 "cpu_offload_gb":  0,
+                 "tensor_parallel_size":  1,
+                 "min_vllm_version":  "0.34.0",
+                 "language_model_only":  true,
+                 "minimum_gpu_memory_gb":  0,
+                 "gpu_memory_utilization":  0.9,
+                 "enable_prefix_caching":  true
+             },
+    "experiments":  {
+                        "qed":  [
+                                    "qed"
+                                ]
+                    },
+    "paths":  {
+                  "evaluation_root":  "evaluation/flash_qed_zero_shot",
+                  "target_manifest":  "manifests/qed_zero_shot_targets.json",
+                  "generation_output":  "outputs/raw/qwen_flash_qed_zero_shot.jsonl",
+                  "job_manifest":  "manifests/qed_zero_shot_jobs.jsonl",
+                  "aggregate_output":  "evaluation/flash_qed_zero_shot/aggregate"
+              }
+}

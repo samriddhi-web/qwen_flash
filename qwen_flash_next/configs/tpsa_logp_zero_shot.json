@@ -1,0 +1,111 @@
+{
+    "generation":  {
+                       "replicates_per_target":  1,
+                       "top_p":  0.95,
+                       "temperature":  0.7,
+                       "max_new_tokens":  128,
+                       "repetition_penalty":  1,
+                       "do_sample":  true,
+                       "generations_per_replicate_by_target":  [
+                                                                   112,
+                                                                   111,
+                                                                   111,
+                                                                   111,
+                                                                   111,
+                                                                   111,
+                                                                   111,
+                                                                   111,
+                                                                   111
+                                                               ],
+                       "shots":  0,
+                       "generations_per_replicate":  25
+                   },
+    "experiment_name":  "qwen_flash_tpsa_logp_zero_shot",
+    "target_seed_offset":  6,
+    "project":  "qwen_flash_conditional_generation",
+    "seed":  42,
+    "evaluation":  {
+                       "tolerances":  {
+                                          "tpsa":  10,
+                                          "qed":  0.05,
+                                          "sas":  0.5,
+                                          "logp":  0.5
+                                      }
+                   },
+    "model":  {
+                  "local_files_only":  false,
+                  "dtype":  "bfloat16",
+                  "model_id":  "Inferact/Qwen3.8-Flash-Next-NVFP4",
+                  "trust_remote_code":  true
+              },
+    "targets":  {
+                    "fixed_targets":  {
+                                          "tpsa_logp":  [
+                                                            {
+                                                                "tpsa":  40,
+                                                                "logp":  2
+                                                            },
+                                                            {
+                                                                "tpsa":  40,
+                                                                "logp":  4
+                                                            },
+                                                            {
+                                                                "tpsa":  40,
+                                                                "logp":  6
+                                                            },
+                                                            {
+                                                                "tpsa":  80,
+                                                                "logp":  2
+                                                            },
+                                                            {
+                                                                "tpsa":  80,
+                                                                "logp":  4
+                                                            },
+                                                            {
+                                                                "tpsa":  80,
+                                                                "logp":  6
+                                                            },
+                                                            {
+                                                                "tpsa":  120,
+                                                                "logp":  2
+                                                            },
+                                                            {
+                                                                "tpsa":  120,
+                                                                "logp":  4
+                                                            },
+                                                            {
+                                                                "tpsa":  120,
+                                                                "logp":  6
+                                                            }
+                                                        ]
+                                      },
+                    "targets_per_experiment":  9
+                },
+    "vllm":  {
+                 "batch_size":  4,
+                 "max_model_len":  4096,
+                 "max_num_seqs":  4,
+                 "dtype":  "bfloat16",
+                 "max_num_batched_tokens":  4096,
+                 "cpu_offload_gb":  0,
+                 "tensor_parallel_size":  1,
+                 "min_vllm_version":  "0.34.0",
+                 "language_model_only":  true,
+                 "minimum_gpu_memory_gb":  0,
+                 "gpu_memory_utilization":  0.9,
+                 "enable_prefix_caching":  true
+             },
+    "experiments":  {
+                        "tpsa_logp":  [
+                                          "tpsa",
+                                          "logp"
+                                      ]
+                    },
+    "paths":  {
+                  "evaluation_root":  "evaluation/flash_tpsa_logp_zero_shot",
+                  "target_manifest":  "manifests/tpsa_logp_zero_shot_targets.json",
+                  "generation_output":  "outputs/raw/qwen_flash_tpsa_logp_zero_shot.jsonl",
+                  "job_manifest":  "manifests/tpsa_logp_zero_shot_jobs.jsonl",
+                  "aggregate_output":  "evaluation/flash_tpsa_logp_zero_shot/aggregate"
+              }
+}

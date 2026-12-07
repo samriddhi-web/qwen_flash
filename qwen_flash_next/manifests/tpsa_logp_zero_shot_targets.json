@@ -1,0 +1,135 @@
+{
+  "project": "qwen_flash_conditional_generation",
+  "experiment_name": "qwen_flash_tpsa_logp_zero_shot",
+  "model": "Inferact/Qwen3.8-Flash-Next-NVFP4",
+  "generation_type": "conditional_zero_shot",
+  "source_split": "fixed_reference_targets",
+  "config": "C:\\Users\\DELL\\conditional_molecular_generation\\qwen_flash_next\\configs\\tpsa_logp_zero_shot.json",
+  "seed": 42,
+  "target_seed_offset": 6,
+  "properties": [
+    "tpsa",
+    "logp"
+  ],
+  "number_of_targets": 9,
+  "generations_per_experiment": 1000,
+  "targets": [
+    {
+      "target_id": "tpsa_logp_target_1",
+      "target_index": 0,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 40.0,
+        "logp": 2.0
+      },
+      "generations": 112
+    },
+    {
+      "target_id": "tpsa_logp_target_2",
+      "target_index": 1,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 40.0,
+        "logp": 4.0
+      },
+      "generations": 111
+    },
+    {
+      "target_id": "tpsa_logp_target_3",
+      "target_index": 2,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 40.0,
+        "logp": 6.0
+      },
+      "generations": 111
+    },
+    {
+      "target_id": "tpsa_logp_target_4",
+      "target_index": 3,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 80.0,
+        "logp": 2.0
+      },
+      "generations": 111
+    },
+    {
+      "target_id": "tpsa_logp_target_5",
+      "target_index": 4,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 80.0,
+        "logp": 4.0
+      },
+      "generations": 111
+    },
+    {
+      "target_id": "tpsa_logp_target_6",
+      "target_index": 5,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 80.0,
+        "logp": 6.0
+      },
+      "generations": 111
+    },
+    {
+      "target_id": "tpsa_logp_target_7",
+      "target_index": 6,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 120.0,
+        "logp": 2.0
+      },
+      "generations": 111
+    },
+    {
+      "target_id": "tpsa_logp_target_8",
+      "target_index": 7,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 120.0,
+        "logp": 4.0
+      },
+      "generations": 111
+    },
+    {
+      "target_id": "tpsa_logp_target_9",
+      "target_index": 8,
+      "properties": [
+        "tpsa",
+        "logp"
+      ],
+      "targets": {
+        "tpsa": 120.0,
+        "logp": 6.0
+      },
+      "generations": 111
+    }
+  ]
+}

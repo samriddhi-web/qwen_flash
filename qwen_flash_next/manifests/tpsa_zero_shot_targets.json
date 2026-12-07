@@ -1,0 +1,50 @@
+{
+  "project": "qwen_flash_conditional_generation",
+  "experiment_name": "qwen_flash_tpsa_zero_shot",
+  "model": "Inferact/Qwen3.8-Flash-Next-NVFP4",
+  "generation_type": "conditional_zero_shot",
+  "source_split": "fixed_reference_targets",
+  "config": "C:\\Users\\DELL\\conditional_molecular_generation\\qwen_flash_next\\configs\\tpsa_zero_shot.json",
+  "seed": 42,
+  "target_seed_offset": 1,
+  "properties": [
+    "tpsa"
+  ],
+  "number_of_targets": 3,
+  "generations_per_experiment": 1000,
+  "targets": [
+    {
+      "target_id": "tpsa_target_1",
+      "target_index": 0,
+      "properties": [
+        "tpsa"
+      ],
+      "targets": {
+        "tpsa": 40.0
+      },
+      "generations": 334
+    },
+    {
+      "target_id": "tpsa_target_2",
+      "target_index": 1,
+      "properties": [
+        "tpsa"
+      ],
+      "targets": {
+        "tpsa": 80.0
+      },
+      "generations": 333
+    },
+    {
+      "target_id": "tpsa_target_3",
+      "target_index": 2,
+      "properties": [
+        "tpsa"
+      ],
+      "targets": {
+        "tpsa": 120.0
+      },
+      "generations": 333
+    }
+  ]
+}
